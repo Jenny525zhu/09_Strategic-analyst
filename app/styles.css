@@ -1,0 +1,430 @@
+:root {
+  color-scheme: light;
+  --bg: #f6f7f9;
+  --panel: #ffffff;
+  --ink: #20242c;
+  --muted: #667085;
+  --line: #d9dee7;
+  --accent: #1d6f5f;
+  --accent-2: #b54b31;
+  --accent-3: #325c9c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+  line-height: 1.5;
+}
+
+.topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 24px 32px 18px;
+  background: #ffffff;
+  border-bottom: 1px solid var(--line);
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+h2 {
+  margin-bottom: 14px;
+  font-size: 18px;
+}
+
+#subtitle {
+  margin-top: 6px;
+  color: var(--muted);
+}
+
+.status {
+  max-width: 520px;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: right;
+}
+
+main {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 24px 32px 40px;
+}
+
+.metrics,
+.grid,
+.framework {
+  display: grid;
+  gap: 16px;
+}
+
+.metrics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.framework {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.metric,
+.frameCard,
+article,
+section:not(.metrics):not(.toolbar):not(.grid) {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.focus {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 20px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.focus p,
+.frameCard p,
+.chainItem p,
+.excerpt p {
+  color: var(--muted);
+}
+
+.focusIntro {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 300px;
+}
+
+.regionSummary {
+  margin-top: 26px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.regionSummaryHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.regionSummaryHead span {
+  color: var(--muted);
+}
+
+.regionSummaryHead strong {
+  font-size: 18px;
+}
+
+.regionSummaryList {
+  display: grid;
+  gap: 10px;
+  max-height: 172px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.regionSummaryRow {
+  display: grid;
+  grid-template-columns: 88px minmax(120px, 1fr) 48px 82px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.regionSummaryName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+.regionSummaryTrack {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9edf2;
+}
+
+.regionSummaryTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--accent);
+}
+
+.regionSummaryValue,
+.regionSummaryMoney {
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.frameCard {
+  min-height: 148px;
+}
+
+.frameCard span {
+  display: inline-grid;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 12px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eef2f6;
+  color: #344054;
+  font-weight: 700;
+}
+
+.frameCard.active {
+  border-color: #8ab8ad;
+  box-shadow: inset 0 3px 0 var(--accent);
+}
+
+.frameCard.active span {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.frameCard strong {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.metric strong {
+  display: block;
+  font-size: 26px;
+}
+
+.metric span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin: 0 0 16px;
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+select {
+  min-width: 180px;
+  max-width: 280px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--ink);
+}
+
+.hidden {
+  display: none;
+}
+
+.two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 16px;
+}
+
+.chain {
+  display: grid;
+  gap: 14px;
+}
+
+.chainItem {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.chainItem > span {
+  display: inline-grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #edf4f2;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.chainItem small {
+  color: var(--muted);
+}
+
+.bars {
+  display: grid;
+  gap: 10px;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 170px 1fr 150px;
+  gap: 10px;
+  align-items: center;
+  font-size: 13px;
+}
+
+.barLabel {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.barTrack {
+  height: 12px;
+  background: #e9edf2;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--accent);
+}
+
+.barRow:nth-child(2n) .barFill {
+  background: var(--accent-3);
+}
+
+.barValue {
+  color: var(--muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.tableWrap {
+  overflow: auto;
+  max-height: 520px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.compact {
+  max-height: 360px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1500px;
+  font-size: 13px;
+}
+
+th,
+td {
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  background: #f9fafb;
+  color: #475467;
+  font-weight: 600;
+}
+
+td.num,
+th.num {
+  text-align: right;
+}
+
+.tag {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 99px;
+  background: #edf4f2;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.notice {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.excerpts {
+  display: grid;
+  gap: 12px;
+}
+
+.excerpt {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.excerpt:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .topbar,
+  main {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .topbar,
+  .toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .status {
+    text-align: left;
+  }
+
+  .metrics,
+  .two,
+  .framework,
+  .focus {
+    grid-template-columns: 1fr;
+  }
+
+  .focusIntro {
+    min-height: auto;
+  }
+
+  .regionSummaryRow {
+    grid-template-columns: 74px minmax(70px, 1fr) 44px 76px;
+  }
+}

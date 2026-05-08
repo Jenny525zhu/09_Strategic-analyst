@@ -1,0 +1,12 @@
+{
+  "name": "tob-intelligence-system",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "inspect": "powershell -ExecutionPolicy Bypass -File scripts/Inspect-Source.ps1",
+    "build": "powershell -ExecutionPolicy Bypass -File scripts/Build-Intelligence.ps1 && powershell -ExecutionPolicy Bypass -File scripts/Extract-Zhejiang-ResourceProjects.ps1 && powershell -ExecutionPolicy Bypass -File scripts/Extract-Gansu-DemandProjects.ps1 && powershell -ExecutionPolicy Bypass -File scripts/Extract-Anhui-DemandProjects.ps1 && powershell -ExecutionPolicy Bypass -File scripts/Extract-Regional-DemandProjects.ps1 && node scripts/parse-xls-plan.mjs && node scripts/augment-plan-model.mjs",
+    "plan": "powershell -ExecutionPolicy Bypass -File scripts/Extract-Zhejiang-ResourceProjects.ps1 && powershell -ExecutionPolicy Bypass -File scripts/Extract-Gansu-DemandProjects.ps1 && powershell -ExecutionPolicy Bypass -File scripts/Extract-Anhui-DemandProjects.ps1 && powershell -ExecutionPolicy Bypass -File scripts/Extract-Regional-DemandProjects.ps1 && node scripts/parse-xls-plan.mjs && node scripts/augment-plan-model.mjs",
+    "serve": "node scripts/serve.mjs"
+  }
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TOB 情报系统-机会分析</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>TOB 情报系统</h1>
+        <p id="subtitle">四段式情报框架，本次聚焦机会分析</p>
+      </div>
+      <div class="status" id="status"></div>
+    </header>
+
+    <main>
+      <section class="focus">
+        <div class="focusIntro">
+          <h2>本次：机会分析</h2>
+          <p>基于 2026 培训开发计划清单，按区域、客户项目类型和重点业务映射形成机会盘子。</p>
+          <div id="regionSummary" class="regionSummary"></div>
+        </div>
+        <div class="metrics" id="metrics"></div>
+      </section>
+
+      <section class="toolbar">
+        <label>
+          区域
+          <select id="regionFilter"></select>
+        </label>
+        <label>
+          一级分类
+          <select id="level1Filter"></select>
+        </label>
+        <label>
+          二级分类
+          <select id="level2Filter"></select>
+        </label>
+        <label>
+          三级分类
+          <select id="level3Filter"></select>
+        </label>
+        <label>
+          是否招投标
+          <select id="tenderFilter"></select>
+        </label>
+        <label id="monthFilterWrap" class="hidden">
+          月份
+          <select id="monthFilter"></select>
+        </label>
+      </section>
+
+      <section class="grid two">
+        <article>
+          <h2>机会盘子：按区域</h2>
+          <div id="regionBars" class="bars"></div>
+        </article>
+        <article>
+          <h2>机会盘子：按一级分类</h2>
+          <div id="level1Bars" class="bars"></div>
+        </article>
+        <article>
+          <h2>机会盘子：按二级分类</h2>
+          <div id="level2Bars" class="bars"></div>
+        </article>
+        <article>
+          <h2>机会盘子：按三级分类</h2>
+          <div id="level3Bars" class="bars"></div>
+        </article>
+      </section>
+
+      <section>
+        <h2>2026 机会项目清单</h2>
+        <div id="dataLimitation" class="notice"></div>
+        <div class="tableWrap">
+          <table id="opportunityTable"></table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./data-inline.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

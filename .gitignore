@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime and cache files
+.cache/
+.parcel-cache/
+.vite/
+.next/
+.nuxt/
+dist/
+build/
+coverage/
+tmp/
+temp/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Generated project data
+data/_pipeline_extract/
+data/*.json
+app/data-inline.js
+app/intelligence_model.json
